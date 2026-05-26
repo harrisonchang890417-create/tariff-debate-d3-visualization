@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Tariff Debate: A Data Story</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+  <script src="https://unpkg.com/scrollama@3.2.0/build/scrollama.min.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════════════════════
+       HEADING
+  ══════════════════════════════════════════════════════ -->
+  <section id="hero" class="landing-hero">
+    <div class="hero-grid-bg"></div>
+    <div class="hero-content">
+      <div class="hero-tag">DATA · ECONOMICS · TRADE POLICY</div>
+      <h1>The Tariff<br/><em>Debate</em></h1>
+      <p class="hero-sub">
+        In 2018, the United States imposed sweeping tariffs on Chinese goods,
+        triggering a complex chain of economic consequences. Seven years of data
+        reveal two very different stories, depending on who you ask.
+      </p>
+      <div class="hero-meta">
+        <div class="hero-authors">
+          Abhinav Sharma · Pardon Hlongwane · Tinashe Tomu ·
+          Hazel Chikara · Che-Ming Chung · Huan-Jui Chang
+        </div>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-n">$552B</span><span class="stat-l">Goods Targeted</span></div>
+      <div class="stat"><span class="stat-n">7</span><span class="stat-l">Years of Data</span></div>
+      <div class="stat"><span class="stat-n">12</span><span class="stat-l">Visualizations</span></div>
+    </div>
+    <div class="hero-scroll-cue">
+      <span>Scroll to explore both sides</span>
+      <div class="cue-arrow">↓</div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════
+       STORY OVERVIEW
+  ══════════════════════════════════════════════════════ -->
+  <nav class="story-nav" id="story-nav">
+    <a href="#chapter-pro" class="nav-pill pro">
+      <span class="nav-num">I</span>
+      <span class="nav-label">The Case <em>For</em></span>
+    </a>
+    <div class="nav-divider">↓</div>
+    <a href="#chapter-con" class="nav-pill con">
+      <span class="nav-num">II</span>
+      <span class="nav-label">The Case <em>Against</em></span>
+    </a>
+    <div class="nav-divider">↓</div>
+    <a href="#conclusion" class="nav-pill neutral">
+      <span class="nav-num">III</span>
+      <span class="nav-label">The Verdict</span>
+    </a>
+  </nav>
+
+  <!-- ══════════════════════════════════════════════════════
+       CHAPTER I — PRO
+  ══════════════════════════════════════════════════════ -->
+  <section class="chapter-header pro" id="chapter-pro">
+    <div class="chapter-eyebrow">Chapter I</div>
+    <div class="chapter-label">THE CASE FOR TARIFFS</div>
+    <h2>Protecting <em>American</em><br/>Industry</h2>
+    <p>
+      Proponents argue that tariffs reduced dependency on Chinese imports
+      while leaving domestic production intact.
+    </p>
+    <div class="chapter-scroll-hint pro">↓ Scroll through the evidence</div>
+  </section>
+
+  <!-- ── PRO VIZ 1 ─────────────────────── -->
+  <section class="scrolly-section" id="section-glyphs">
+    <div class="scrolly-layout">
+      <div class="sticky-viz" id="sticky-glyphs">
+        <div class="viz-header pro">
+          <div class="viz-badge pro">INNOVATIVE PRO GLYPH</div>
+          <h3>Decline in U.S. Imports from China</h3>
+          <p class="viz-sub">Following Tariff Implementation —> each shape is a sector and size = import value</p>
+        </div>
+        <div id="glyph-chart"></div>
+        <div class="toggle-row" id="sector-toggles"></div>
+        <div id="glyph-tooltip" class="tooltip"></div>
+        <div class="viz-year-label" id="glyph-year">2018</div>
+      </div>
+      <div class="scroll-steps" id="steps-glyphs">
+        <div class="step" data-step="0">
+          <div class="step-inner">
+            <h4>2018: Peak Import Levels</h4>
+            <p>Before tariffs took effect, Chinese imports across electronics, machinery, vehicles, and other sectors reached their highest levels, i.e., over $320 billion annually.</p>
+          </div>
+        </div>
+        <div class="step" data-step="1">
+          <div class="step-inner">
+            <h4>2019: First Wave Decline</h4>
+            <p>The first round of Section 301 tariffs immediately began reshaping trade flows. Electronics fell from $154.7B to $129B. Machinery dropped even harder, from $117.9B to $90.8B.</p>
+          </div>
+        </div>
+        <div class="step" data-step="2">
+          <div class="step-inner">
+            <h4>2020: COVID Compounds Tariff Pressure</h4>
+            <p>The pandemic accelerated the decline already driven by tariffs. Every sector contracted sharply as global demand and supply chains both collapsed simultaneously.</p>
+          </div>
+        </div>
+        <div class="step" data-step="3">
+          <div class="step-inner">
+            <h4>2021: Partial Rebound, but Structure Has Shifted</h4>
+            <p>Post-COVID demand briefly pushed some import values back up, but they never recovered to 2018 levels. Supply chains had already begun rerouting through Vietnam, Mexico, and India.</p>
+          </div>
+        </div>
+        <div class="step" data-step="7">
+          <div class="step-inner">
+            <h4>2025: Sustained, Structural Reduction</h4>
+            <p>By 2025, total imports had fallen nearly 50% from 2018 peak levels, resulting that the tariffs produced not just a temporary dip, but rather, a lasting reduction in dependency.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SUPPORTING EVIDENCE A ───────────────────── -->
+  <section class="support-section pro">
+    <div class="support-copy">
+      <div class="chapter-label">SUPPORTING EVIDENCE</div>
+      <h3>How broad was the import shift?</h3>
+      <p>Following visualizations make it easier to compare the full scale of the decline and comprehend its depth as compared to sector-wise shrink above.</p>
+    </div>
+    <div class="support-grid two-up">
+      <article class="support-card pro">
+        <div class="support-card-header">
+          <div class="viz-badge pro">PRO</div>
+          <h4>Sector Shares of China Imports</h4>
+          <p class="support-sub">A stacked area view of the same sectors over time.</p>
+        </div>
+        <div id="pro-area-chart" class="support-chart"></div>
+      </article>
+      <article class="support-card pro">
+        <div class="support-card-header">
+          <div class="viz-badge pro">PRO</div>
+          <h4>2018 vs 2025 Sector Endpoints</h4>
+          <p class="support-sub">A direct comparison of where each import sector started and ended.</p>
+        </div>
+        <div id="pro-dumbbell-chart" class="support-chart"></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ── PRO VIZ 2 ────────────────── -->
+  <section class="scrolly-section" id="section-production">
+    <div class="scrolly-layout">
+      <div class="sticky-viz" id="sticky-production">
+        <div class="viz-header pro">
+          <div class="viz-badge pro">PRO</div>
+          <h3>Stability in U.S. Industrial Production</h3>
+          <p class="viz-sub">Amid Declining Imports</p>
+        </div>
+        <div id="production-chart"></div>
+        <div class="toggle-row" id="prod-toggles"></div>
+        <div id="prod-tooltip" class="tooltip"></div>
+      </div>
+      <div class="scroll-steps" id="steps-production">
+        <div class="step" data-step="0">
+          <div class="step-inner">
+            <h4>Pre-Tariff Baseline</h4>
+            <p>U.S. industrial production indices across total output, manufacturing, vehicles, and electronics tracked together through early 2018.</p>
+          </div>
+        </div>
+        <div class="step" data-step="1">
+          <div class="step-inner">
+            <h4>2020: COVID Shock</h4>
+            <p>The pandemic caused a dramatic but temporary collapse. This was a supply-chain shock, not a tariff effect.</p>
+          </div>
+        </div>
+        <div class="step" data-step="2">
+          <div class="step-inner">
+            <h4>2021–2022: V-Shaped Recovery</h4>
+            <p>Production rebounded strongly. Total industrial output returned to pre-pandemic levels while imports from China remained suppressed.</p>
+          </div>
+        </div>
+        <div class="step" data-step="3">
+          <div class="step-inner">
+            <h4>Electronics Surge 2023–2025</h4>
+            <p>Electronics production climbed well above its 2018 level, supporting the argument that domestic capacity expanded rather than collapsed.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SUPPORTING EVIDENCE B ───────────────────── -->
+  <section class="support-section pro">
+    <div class="support-copy">
+      <div class="chapter-label">SUPPORTING EVIDENCE</div>
+      <h3>Did domestic output really hold up?</h3>
+      <p>Following visualizations ask whether the resilience claim looks broad-based or concentrated in only some categories.</p>
+    </div>
+    <div class="support-grid two-up">
+      <article class="support-card pro">
+        <div class="support-card-header">
+          <div class="viz-badge pro">PRO</div>
+          <h4>Indexed Import Decline Heatmap</h4>
+          <p class="support-sub">Each sector is indexed to its own 2018 level.</p>
+        </div>
+        <div id="pro-heatmap-chart" class="support-chart"></div>
+      </article>
+      <article class="support-card pro">
+        <div class="support-card-header">
+          <div class="viz-badge pro">PRO</div>
+          <h4>Production Change by Category</h4>
+          <p class="support-sub">Comparing where key production series ended relative to 2018.</p>
+        </div>
+        <div id="pro-lollipop-chart" class="support-chart"></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ── TAKEAWAY ────────────────────────────────── -->
+  <section class="chapter-takeaway pro">
+    <div class="takeaway-inner">
+      <h3>Takeaway</h3>
+      <p>Across imports and production, this narrative of the story argues that tariffs coincided with lower reliance on China and a domestic industrial base that recovered rather than collapsed.</p>
+      <div class="takeaway-stats">
+        <div class="t-stat"><span class="t-n">−50%</span><span class="t-l">China imports by 2025</span></div>
+        <div class="t-stat"><span class="t-n">+59%</span><span class="t-l">Electronics production growth</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════
+       TRANSITION
+  ══════════════════════════════════════════════════════ -->
+  <section class="pivot-section">
+    <div class="pivot-inner">
+      <div class="pivot-rule pro"></div>
+      <div class="pivot-badge">⚖️</div>
+      <h2>But what about<br/><em>broader economic effects?</em></h2>
+      <p>
+        Reduced import dependency and stable production paint a promising picture.
+        But trade wars rarely leave consumers unscathed and retaliation cuts both ways.
+      </p>
+      <div class="pivot-rule con"></div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════
+       CHAPTER II — CON
+  ══════════════════════════════════════════════════════ -->
+  <section class="chapter-header con" id="chapter-con">
+    <div class="chapter-eyebrow">Chapter II</div>
+    <div class="chapter-label">THE CASE AGAINST TARIFFS</div>
+    <h2>The Hidden<br/><em>Cost</em></h2>
+    <p>
+      Critics argue consumers bore the burden of tariffs through rising prices,
+      while retaliatory measures hammered U.S. exporters. The same seven years
+      of data can tell a very different story.
+    </p>
+    <div class="chapter-scroll-hint con">↓ Scroll through the evidence</div>
+  </section>
+
+  <!-- ── CON VIZ 1 ──────────── -->
+  <section class="scrolly-section" id="section-prices">
+    <div class="scrolly-layout">
+      <div class="sticky-viz" id="sticky-prices">
+        <div class="viz-header con">
+          <div class="viz-badge con">INNOVATIVE CON GLYPH</div>
+          <h3>Rising Consumer Prices</h3>
+          <p class="viz-sub">Following Tariff Implementation —> size = CPI level and color = import price intensity</p>
+        </div>
+        <div id="price-chart"></div>
+        <div id="price-tooltip" class="tooltip"></div>
+        <div class="viz-year-label con" id="price-year">2018</div>
+        <div class="price-legend">
+          <span class="legend-dot" style="background:#f97316"></span> CPI Level
+          <span class="legend-dot" style="background:#ef4444; margin-left:1rem"></span> Import Price Index
+        </div>
+      </div>
+      <div class="scroll-steps" id="steps-prices">
+        <div class="step" data-step="0">
+          <div class="step-inner">
+            <h4>2018: Pre-Pressure Baseline</h4>
+            <p>Consumer prices and import prices were relatively stable at the start of the tariff era. Retailers and importers initially absorbed costs rather than passing them on to households.</p>
+          </div>
+        </div>
+        <div class="step" data-step="1">
+          <div class="step-inner">
+            <h4>2019–2020: Import Costs Surge</h4>
+            <p>As tariff coverage expanded and COVID hit, import prices spiked sharply. The pandemic amplified the baseline tariff pressure already baked into import costs since 2018.</p>
+          </div>
+        </div>
+        <div class="step" data-step="2">
+          <div class="step-inner">
+            <h4>2021–2022: Historic Inflation Arrives</h4>
+            <p>CPI climbed at its fastest rate since the 1980s. Supply-chain disruption combined with the tariff-era cost floor, resulting in consumers absorbing both simultaneously.</p>
+          </div>
+        </div>
+        <div class="step" data-step="3">
+          <div class="step-inner">
+            <h4>2023–2025: Elevated and Entrenched</h4>
+            <p>Even after import prices eased, consumer prices never returned to earlier levels. The con reading is that tariffs locked in a structurally higher cost floor that households continue to bear.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SUPPORTING EVIDENCE A ───────────────────── -->
+  <section class="support-section con">
+    <div class="support-copy">
+      <div class="chapter-label">SUPPORTING EVIDENCE</div>
+      <h3>Was the price burden temporary or cumulative?</h3>
+      <p>Following visualizations show both the cumulative path of prices and the yearly bursts of price pressure.</p>
+    </div>
+    <div class="support-grid two-up">
+      <article class="support-card con">
+        <div class="support-card-header">
+          <div class="viz-badge con">CON</div>
+          <h4>Indexed Price Growth Since 2018</h4>
+          <p class="support-sub">Both series are rebased to 2018 = 100.</p>
+        </div>
+        <div id="con-band-chart" class="support-chart"></div>
+      </article>
+      <article class="support-card con">
+        <div class="support-card-header">
+          <div class="viz-badge con">CON</div>
+          <h4>Annual Price Change</h4>
+          <p class="support-sub">A grouped bar view of the strongest annual price jumps.</p>
+        </div>
+        <div id="con-bar-chart" class="support-chart"></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ── CON VIZ 2 ────────────────────── -->
+  <section class="scrolly-section" id="section-exports">
+    <div class="scrolly-layout">
+      <div class="sticky-viz" id="sticky-exports">
+        <div class="viz-header con">
+          <div class="viz-badge con">CON</div>
+          <h3>Decline in U.S. Exports</h3>
+          <p class="viz-sub">Amid Trade Retaliation</p>
+        </div>
+        <div id="exports-chart"></div>
+        <div class="toggle-row" id="export-toggles"></div>
+        <div id="export-tooltip" class="tooltip"></div>
+      </div>
+      <div class="scroll-steps" id="steps-exports">
+        <div class="step" data-step="0">
+          <div class="step-inner">
+            <h4>2018: Trade War Begins</h4>
+            <p>Exports to major partners were still rising early in 2018, but retaliatory tariffs quickly turned trade into a more fragile story.</p>
+          </div>
+        </div>
+        <div class="step" data-step="1">
+          <div class="step-inner">
+            <h4>2019–2020: Retaliatory Impacts</h4>
+            <p>Exports to China softened first, and the pandemic then deepened the shock across North American supply chains and global trade.</p>
+          </div>
+        </div>
+        <div class="step" data-step="2">
+          <div class="step-inner">
+            <h4>2021–2023: Uneven Recovery</h4>
+            <p>Canada and Mexico recovered more steadily, but Chinese exports remained more volatile and politically exposed.</p>
+          </div>
+        </div>
+        <div class="step" data-step="3">
+          <div class="step-inner">
+            <h4>2025: China Exports Collapse</h4>
+            <p>By the end of the period, exports to China sat far below earlier peaks, supporting the claim that retaliation imposed real costs on U.S. exporters.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SUPPORTING EVIDENCE B ───────────────────── -->
+  <section class="support-section con">
+    <div class="support-copy">
+      <div class="chapter-label">SUPPORTING EVIDENCE</div>
+      <h3>How uneven was the export damage?</h3>
+      <p>Following visualizations compare which trade relationships weakened the most over the tariff period.</p>
+    </div>
+    <div class="support-grid two-up">
+      <article class="support-card con">
+        <div class="support-card-header">
+          <div class="viz-badge con">CON</div>
+          <h4>Indexed Annual Exports by Country</h4>
+          <p class="support-sub">Each country is compared to its own early-period baseline.</p>
+        </div>
+        <div id="con-heatmap-chart" class="support-chart"></div>
+      </article>
+      <article class="support-card con">
+        <div class="support-card-header">
+          <div class="viz-badge con">CON</div>
+          <h4>2018 vs 2025 Export Endpoints</h4>
+          <p class="support-sub">Which export relationships ended below their starting level.</p>
+        </div>
+        <div id="con-dumbbell-chart" class="support-chart"></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ── TAKEAWAY ────────────────────────────────── -->
+  <section class="chapter-takeaway con">
+    <div class="takeaway-inner">
+      <h3>Takeaway</h3>
+      <p>Across prices and exports, this narrative of the story argues that tariffs were not cost-free: price pressure built up over time and export relationships remained vulnerable to retaliation.</p>
+      <div class="takeaway-stats">
+        <div class="t-stat"><span class="t-n">+31%</span><span class="t-l">CPI rise since 2018</span></div>
+        <div class="t-stat"><span class="t-n">−60%</span><span class="t-l">China exports by 2025</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════
+       CHAPTER III — CONCLUSION
+  ══════════════════════════════════════════════════════ -->
+  <section id="conclusion">
+    <div class="conclusion-inner">
+      <div class="chapter-eyebrow" style="text-align:center; margin-bottom:1rem;">Chapter III</div>
+      <h2>Two Stories.<br/><em>One Economy.</em></h2>
+      <p>
+        Tariffs reduced China import dependency and coincided with stable domestic production, but also contributed to the sharpest inflation in decades and triggered retaliatory trade
+        actions that hurt American exporters. Whether they were worth the tradeoff depends on
+        which Americans you ask.
+      </p>
+      <div class="conclusion-cards">
+        <div class="card pro">
+          <div class="card-icon"></div>
+          <strong>The Case For</strong>
+          <ul>
+            <li>China imports fell ~50%</li>
+            <li>Electronics production +59%</li>
+            <li>Domestic supply chain growth</li>
+            <li>Industrial output held steady</li>
+          </ul>
+        </div>
+        <div class="card verdict">
+          <div class="card-icon"></div>
+          <strong>The Verdict</strong>
+          <ul>
+            <li>Data supports both sides</li>
+            <li>Winners and losers differ by sector</li>
+            <li>Long-run effects still unfolding</li>
+            <li>Policy tradeoffs are real</li>
+          </ul>
+        </div>
+        <div class="card con">
+          <div class="card-icon"></div>
+          <strong>The Case Against</strong>
+          <ul>
+            <li>CPI rose 31% since 2018</li>
+            <li>China exports collapsed in 2025</li>
+            <li>Consumer purchasing power eroded</li>
+            <li>Retaliatory damage to exporters</li>
+          </ul>
+        </div>
+      </div>
+      <div class="conclusion-note">
+        All data sourced from U.S. Census Bureau, Bureau of Labor Statistics, and Federal Reserve Economic Data (FRED) · 2018–2025
+      </div>
+    </div>
+  </section>
+
+  <div id="support-tooltip" class="tooltip"></div>
+
+  <script src="stories.js"></script>
+</body>
+</html>
